@@ -3,9 +3,8 @@ services:
     name: agentic-commerce-api
     runtime: node
     plan: free
-    buildCommand: npm install && npm run db:generate --workspace backend && npm run build --workspace backend
+    buildCommand: npm install && npm run db:generate --workspace backend && npm run db:deploy --workspace backend && npm run build --workspace backend
     startCommand: npm run start --workspace backend
-    preDeployCommand: npm run db:deploy --workspace backend && npm run seed --workspace backend
     envVars:
       - key: NODE_VERSION
         value: 20.19.0
