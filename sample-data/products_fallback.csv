@@ -1,0 +1,6 @@
+id,title,handle,product_type,body_html,tags,price
+fallback-1001,Wool Runner,wool-runner,Shoes,Lightweight merino wool everyday sneaker.,wool|sneakers,98.00
+fallback-1002,Tree Runner,tree-runner,Shoes,Breathable eucalyptus fiber sneaker.,tree|sneakers,98.00
+fallback-1003,Wool Runner Mizzle,wool-runner-mizzle,Shoes,Weather-ready merino wool sneaker.,wool|water-resistant,115.00
+fallback-1004,Tree Breezers,tree-breezers,Shoes,Lightweight flats made with tree fiber.,tree|flats,100.00
+fallback-1005,Trino Boxer,trino-boxer,Apparel,Soft everyday boxer briefs.,apparel|basics,24.00

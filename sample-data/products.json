@@ -1,0 +1,91 @@
+{
+  "source": "CSV fallback at sample-data/products_fallback.csv; live source unavailable: TypeError: fetch failed",
+  "fetchedAt": "2026-12-15T12:15:42.159Z",
+  "products": [
+    {
+      "id": "fallback-1001",
+      "title": "Wool Runner",
+      "handle": "wool-runner",
+      "product_type": "Shoes",
+      "body_html": "Lightweight merino wool everyday sneaker.",
+      "tags": [
+        "wool",
+        "sneakers"
+      ],
+      "images": [],
+      "variants": [
+        {
+          "price": "98.00"
+        }
+      ]
+    },
+    {
+      "id": "fallback-1002",
+      "title": "Tree Runner",
+      "handle": "tree-runner",
+      "product_type": "Shoes",
+      "body_html": "Breathable eucalyptus fiber sneaker.",
+      "tags": [
+        "tree",
+        "sneakers"
+      ],
+      "images": [],
+      "variants": [
+        {
+          "price": "98.00"
+        }
+      ]
+    },
+    {
+      "id": "fallback-1003",
+      "title": "Wool Runner Mizzle",
+      "handle": "wool-runner-mizzle",
+      "product_type": "Shoes",
+      "body_html": "Weather-ready merino wool sneaker.",
+      "tags": [
+        "wool",
+        "water-resistant"
+      ],
+      "images": [],
+      "variants": [
+        {
+          "price": "115.00"
+        }
+      ]
+    },
+    {
+      "id": "fallback-1004",
+      "title": "Tree Breezers",
+      "handle": "tree-breezers",
+      "product_type": "Shoes",
+      "body_html": "Lightweight flats made with tree fiber.",
+      "tags": [
+        "tree",
+        "flats"
+      ],
+      "images": [],
+      "variants": [
+        {
+          "price": "100.00"
+        }
+      ]
+    },
+    {
+      "id": "fallback-1005",
+      "title": "Trino Boxer",
+      "handle": "trino-boxer",
+      "product_type": "Apparel",
+      "body_html": "Soft everyday boxer briefs.",
+      "tags": [
+        "apparel",
+        "basics"
+      ],
+      "images": [],
+      "variants": [
+        {
+          "price": "24.00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+services:
+  - type: web
+    name: agentic-commerce-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run db:generate --workspace backend && npm run build --workspace backend
+    startCommand: npm run start --workspace backend
+    preDeployCommand: npm run db:deploy --workspace backend && npm run seed --workspace backend
+    envVars:
+      - key: NODE_VERSION
+        value: 20.19.0
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: DEMO_AGENT_CLIENT_ID
+        value: demo-agent-client
+      - key: DEMO_AGENT_CLIENT_SECRET
+        sync: false
+      - key: DEMO_INVENTORY_AGENT_CLIENT_ID
+        value: demo-inventory-client
+      - key: DEMO_INVENTORY_AGENT_CLIENT_SECRET
+        sync: false
+      - key: DEMO_READONLY_AGENT_CLIENT_ID
+        value: demo-readonly-client
+      - key: DEMO_READONLY_AGENT_CLIENT_SECRET
+        sync: false
+  - type: web
+    name: agentic-commerce-mcp
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build --workspace mcp-server
+    startCommand: npm run start --workspace mcp-server
+    envVars:
+      - key: NODE_VERSION
+        value: 20.19.0
+      - key: NODE_ENV
+        value: production
+      - key: API_BASE_URL
+        sync: false
+      - key: AGENT_CLIENT_ID
+        sync: false
+      - key: AGENT_CLIENT_SECRET
+        sync: false
+      - key: MCP_ACCESS_TOKEN
+        generateValue: true

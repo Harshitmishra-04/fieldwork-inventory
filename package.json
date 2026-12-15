@@ -1,0 +1,28 @@
+{
+  "name": "agentic-e-commerce-admin",
+  "private": true,
+  "workspaces": ["backend", "frontend", "mcp-server"],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB,MCP \"npm --workspace backend run dev\" \"npm --workspace frontend run dev\" \"npm --workspace mcp-server run dev\"",
+    "dev:local": "pglite-server --db=.pglite-data --port=55445 --host=127.0.0.1 --run=\"node scripts/dev-local.cjs\" --include-database-url",
+    "dev:local:seeded": "pglite-server --db=.pglite-data --port=55445 --host=127.0.0.1 --run=\"node scripts/dev-local.cjs --seed\" --include-database-url",
+    "build": "npm run build --workspace backend && npm run build --workspace frontend && npm run build --workspace mcp-server",
+    "seed": "npm --workspace backend run seed",
+    "smoke": "npm --workspace backend run smoke:local",
+    "scrape": "npm --workspace backend run scrape",
+    "create:sample-xlsx": "npm --workspace backend run create:sample-xlsx",
+    "db:generate": "npm --workspace backend run db:generate",
+    "db:local": "npm --workspace backend run db:local",
+    "db:local:setup": "npm --workspace backend run db:local:setup",
+    "db:migrate": "npm --workspace backend run db:migrate",
+    "typecheck": "npm --workspace backend run typecheck"
+  },
+  "allowScripts": {
+    "prisma": true,
+    "@prisma/client": true,
+    "@prisma/engines": true,
+    "esbuild": true
+  },
+  "engines": {"node": ">=20 <25"},
+  "devDependencies": {"concurrently": "^9.1.2", "effect": "^3.21.0"}
+}

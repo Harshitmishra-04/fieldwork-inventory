@@ -1,0 +1,48 @@
+{
+  "name": "agentic-commerce-backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "build": "tsc && node src/scripts/copy-generated.cjs",
+    "seed": "prisma generate && tsx src/scripts/seed.ts",
+    "scrape": "tsx src/scripts/scrape-products.ts",
+    "create:sample-xlsx": "tsx src/scripts/create-sample-xlsx.ts",
+    "db:generate": "prisma generate",
+    "db:local": "pglite-server --db=../.pglite-data --port=55445 --host=127.0.0.1",
+    "db:local:setup": "pglite-server --db=../.pglite-data --port=55445 --host=127.0.0.1 --run=\"node src/scripts/local-db-init.cjs\" --include-database-url",
+    "diagnose:login": "pglite-server --db=../.pglite-data --port=55446 --host=127.0.0.1 --run=\"node src/scripts/diagnose-login.cjs\" --include-database-url",
+    "smoke:local": "pglite-server --db=../.pglite-verification12-data --port=55444 --host=127.0.0.1 --run=\"node src/scripts/local-db-init.cjs --smoke\" --include-database-url",
+    "db:migrate": "prisma migrate deploy",
+    "db:deploy": "prisma migrate deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "csv-parse": "^6.1.0",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "effect": "^3.21.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "xlsx": "^0.18.5",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.4.6",
+    "@electric-sql/pglite-socket": "^0.1.6",
+    "@types/node": "^24.10.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.0.0",
+    "prisma": "^6.19.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
