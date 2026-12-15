@@ -3,7 +3,7 @@ services:
     name: agentic-commerce-api
     runtime: node
     plan: free
-    buildCommand: npm install && npm run db:generate --workspace backend && npm run db:deploy --workspace backend && npm run build --workspace backend
+    buildCommand: npm install --include=optional && npm run db:generate --workspace backend && npm run db:deploy --workspace backend && npm run build --workspace backend
     startCommand: npm run start --workspace backend
     envVars:
       - key: NODE_VERSION
@@ -32,7 +32,7 @@ services:
     name: agentic-commerce-mcp
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build --workspace mcp-server
+    buildCommand: npm install --include=optional && npm run build --workspace mcp-server
     startCommand: npm run start --workspace mcp-server
     envVars:
       - key: NODE_VERSION
